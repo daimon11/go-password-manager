@@ -6,7 +6,6 @@ import (
 	"math/rand/v2"
 	"net/url"
 	"reflect"
-	"strings"
 	"time"
 
 	"github.com/fatih/color"
@@ -60,20 +59,4 @@ func NewAccountWithTimeStamp(login, password, urlString string) (*Account, error
 		newAcc.generatePassword(12)
 	}
 	return newAcc, nil
-}
-
-func (vault *Vault) DeleteAccountByUrl(url string) bool {
-	var accounts []Account
-	isDeleted := false
-	for _, account := range vault.Accounts {
-		isMatched := strings.Contains(account.Url, url)
-		if !isMatched {
-			accounts = append(accounts, account)
-			continue
-		}
-		isDeleted = true
-	}
-	vault.Accounts = accounts
-	vault.save()
-	return isDeleted
 }

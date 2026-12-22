@@ -9,8 +9,8 @@ type JsonDb struct {
 	filename string
 }
 
-func (db *JsonDb) Read(name string) ([]byte, error) {
-	data, err := os.ReadFile(name)
+func (db *JsonDb) Read() ([]byte, error) {
+	data, err := os.ReadFile(db.filename)
 	if err != nil {
 		fmt.Println(err)
 		return nil, err

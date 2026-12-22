@@ -2,6 +2,7 @@ package main
 
 import (
 	"demo/password/account"
+	"demo/password/files"
 	"fmt"
 
 	"github.com/fatih/color"
@@ -19,7 +20,8 @@ func showMenu() int {
 }
 
 func main() {
-	vault := account.NewVault("example001")
+	dataDb := files.NewJsonDb("data.json")
+	vault := account.NewVault(dataDb)
 Menu:
 	for {
 
@@ -43,7 +45,7 @@ Menu:
 
 }
 
-func createAccount(vault *account.Vault) {
+func createAccount(vault *account.VaultWithDb) {
 	login := promptData("Введите логин")
 	password := promptData("Введите пароль")
 	url := promptData("Введите URL")
@@ -55,7 +57,6 @@ func createAccount(vault *account.Vault) {
 		return
 	}
 
-	// vault := account.NewVault()
 	vault.AddAccount(*myAccount)
 
 }
@@ -64,7 +65,7 @@ func exit() {
 	fmt.Println("Пока!")
 }
 
-func searchAccount(vault *account.Vault) {
+func searchAccount(vault *account.VaultWithDb) {
 	// пакет strings и функция которая ищет по подстроке
 
 	url := promptData("Введите URL для поиска")
@@ -77,7 +78,7 @@ func searchAccount(vault *account.Vault) {
 	}
 }
 
-func deleteAccount(vault *account.Vault) {
+func deleteAccount(vault *account.VaultWithDb) {
 	url := promptData("Введите URL для поиска")
 	isDeleted := vault.DeleteAccountByUrl(url)
 	if isDeleted {
