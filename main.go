@@ -19,7 +19,7 @@ func showMenu() int {
 }
 
 func main() {
-	vault := account.NewVault()
+	vault := account.NewVault("example001")
 Menu:
 	for {
 

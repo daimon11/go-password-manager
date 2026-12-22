@@ -23,8 +23,10 @@ func (vault *Vault) ToBytes() ([]byte, error) {
 	return file, nil
 }
 
-func NewVault() *Vault {
-	file, err := files.ReadFile("example.json")
+func NewVault(name string) *Vault {
+
+	db := files.NewJsonDb("data.json")
+	file, err := db.Read(name)
 
 	if err != nil {
 		return &Vault{
@@ -69,5 +71,7 @@ func (vault *Vault) save() {
 	if err != nil {
 		color.Red("Не удалось перобразовать")
 	}
-	files.WriteFile(data, "data.json")
+
+	db := files.NewJsonDb("data.json")
+	db.Write(data)
 }
